@@ -1,0 +1,72 @@
+@host = http://localhost:5086
+
+GET {{host}}/api/resturants
+Accept: application/json
+
+###
+
+
+
+POST http://localhost:5086/api/resturants
+Content-Type: application/json
+
+{
+  "Name": "Test Hamer Today",
+  "Description": "Test Description",
+  "Category": "Food",
+  "HasDelivery": true,
+  "ContactEmail": "testtest@gmail.com",
+  "ContactNumber": "1234567890",
+  "City": "Test City",
+  "Street": "Test Street",
+  "PostalCode": "12345"
+}
+
+###
+
+
+###
+
+PATCH http://localhost:5086/api/resturants/3003
+Content-Type: application/json
+
+{
+  "Name": "Ade Testing"
+
+
+}
+
+###
+
+GET {{host}}/api/resturants/3003
+Accept: application/json
+
+###
+
+POST {{host}}/api/resturants/3003/dishes
+Content-Type: application/json
+
+{
+  "Name": "Spaghetti",
+  "Description": "Loren ipsisfmkmff krmke",
+  "Price":133.2,
+  "KiloCalories":330
+
+}
+###
+
+GET {{host}}/api/resturants/3003/dishes
+Accept: application/json
+
+###
+
+
+POST {{host}}/api/resturants/register
+Content-Type: application/json
+
+{
+  "email": "test@test.com",
+  "password": "Password23@"
+
+
+}

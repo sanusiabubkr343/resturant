@@ -1,0 +1,25 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Resturants.Domain.Entities;
+
+namespace Resturants.API.Resturants.Infrastructure.Persistence;
+
+public class ResturantsDbContext(DbContextOptions<ResturantsDbContext> options) : IdentityDbContext<User>(options)
+{
+    public DbSet<Resturant> Resturants { get; set; }
+    public DbSet<Dish>  Dishes { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<Resturant>().OwnsOne(r => r.Address);
+        modelBuilder.Entity<Resturant>().HasMany(r => r.Dishes).WithOne().HasForeignKey(d=>d.ResturantId);
+
+        modelBuilder.Entity<Dish>()
+            .Property(d => d.Price)
+            .HasPrecision(18, 2);
+    }
+
+
+}
